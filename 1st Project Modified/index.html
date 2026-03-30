@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home Energy Audit Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <div class="header">
+  <h1>⚡ Home Energy Audit Dashboard</h1>
+  <button id="themeBtn" onclick="toggleTheme()">🌙</button>
+</div>
+
+  <!-- 🔹 TABLE SECTION -->
+  <div class="card table-container" >
+    <table id="applianceTable" border="1" width="100%">
+      <tr>
+        <th>Appliance</th>
+        <th>Power (W)</th>
+        <th>Hours/Day</th>
+        <th>Quantity</th>
+        <th>Action</th>
+      </tr>
+    </table>
+
+    <br>
+    <button onclick="addRow()">➕ Add Appliance</button>
+    <button onclick="calculate()">📊 Analyze</button>
+  </div>
+
+  <!-- 🔹 SUMMARY CARDS -->
+  <div class="summary">
+    <div class="card" id="unitsCard">
+      ⚡ <b>Total Units</b><br> 0 kWh
+    </div>
+
+    <div class="card" id="costCard">
+      💰 <b>Total Cost</b><br> ₹0
+    </div>
+  </div>
+
+  <!-- 🔹 BOTTOM SECTION -->
+  <div class="bottom" id="resultSection">
+
+    <!-- LEFT: PERCENTAGE -->
+    <div class="card">
+      <div id="percentageBox">
+        <h3>Energy Usage Breakdown</h3>
+      </div>
+    </div>
+
+    <!-- RIGHT: CHART -->
+    <div class="card">
+      <h3>Energy Consumption</h3>
+      <canvas id="energyChart"></canvas>
+      <br>
+      <button onclick="resetApp()">🔄 Reset</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🔹 Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 🔹 Your Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
